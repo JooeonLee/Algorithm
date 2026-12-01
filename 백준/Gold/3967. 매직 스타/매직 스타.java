@@ -22,7 +22,7 @@ public class Main {
     static int[] values = new int[12];
     static boolean[] used = new boolean[13];
     static int[] blanks = new int[12];
-    static int blankCount;
+    static int blankCnt;
 
     public static void main(String[] args) throws IOException {
         FastReader fr = new FastReader();
@@ -36,7 +36,7 @@ public class Main {
                 if(ch == '.') continue;
 
                 if(ch == 'x') {
-                    blanks[blankCount++] = pos;
+                    blanks[blankCnt++] = pos;
                 } else {
                     int value = ch - 'A' + 1;
                     values[pos] = value;
@@ -68,7 +68,7 @@ public class Main {
     }
 
     static boolean dfs(int depth) {
-        if(depth == blankCount)
+        if(depth == blankCnt)
             return true;
 
         int pos = blanks[depth];
